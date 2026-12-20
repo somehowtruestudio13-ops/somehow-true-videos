@@ -1,0 +1,55 @@
+{
+ "title": "He Tried To Buy A Fighter Jet With Pepsi Points",
+ "voice": "am_michael",
+ "speed": 1.2,
+ "lead": 0.25,
+ "outro": 1.0,
+ "gap": 0.18,
+ "music": "bounce",
+ "sources": [
+  "Wikipedia, Leonard v. Pepsico, Inc.",
+  "CBS News, \"Flashback 1996: Man sues Pepsi for not giving him a Harrier Jet\"",
+  "Snopes, \"Pepsi Harrier Giveaway\"",
+  "Netflix Tudum, \"Pepsi, Is That an Offer?\""
+ ],
+ "lines": [
+  {
+   "text": "This guy tried to buy a fighter jet, with soda points.",
+   "caps": "This guy | tried to | buy a | fighter | jet, | with | soda | points."
+  },
+  {
+   "text": "In nineteen ninety six, Pepsi ran an ad: collect points, get prizes.",
+   "caps": "In | 1996, | Pepsi | ran | an ad: | collect | points, | get | prizes."
+  },
+  {
+   "text": "T-shirts, sunglasses, and as a joke, a real fighter jet, for seven million points.",
+   "caps": "T-shirts, | sunglasses, | and as | a joke, | a real | fighter | jet, | for | 7 million | points."
+  },
+  {
+   "text": "Everyone laughed. John read the fine print."
+  },
+  {
+   "text": "You could just buy points. Ten cents each.",
+   "caps": "You could | just | buy | points. | 10 cents | each."
+  },
+  {
+   "text": "So seven million points cost seven hundred thousand dollars, for a thirty million dollar jet.",
+   "caps": "So | 7 million | points | cost | $700,000, | for a | 30 million | dollar | jet."
+  },
+  {
+   "text": "He found five investors and mailed Pepsi the check.",
+   "caps": "He found | 5 | investors | and | mailed | Pepsi | the | check."
+  },
+  {
+   "text": "Pepsi said no. So, naturally, John sued a soda company."
+  },
+  {
+   "text": "The judge said no reasonable person thinks a soda ad is giving away a jet."
+  },
+  {
+   "text": "Pepsi's fix? The jet now costs seven hundred million points.",
+   "caps": "Pepsi's | fix? | The jet | now | costs | 700 million | points.",
+   "gap": 0.3
+  }
+ ]
+}
