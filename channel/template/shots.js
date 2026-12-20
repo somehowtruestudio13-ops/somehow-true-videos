@@ -244,10 +244,31 @@ export function buildShots(E) {
   // ── 9 · "Pepsi's fix? The jet now costs 700 million points." ──
   tvShot('S17', cut(9), 'jet700', 'TV: same ad, now 700,000,000 POINTS (just kidding)', -0.4);
   cue(cut(9), 'whoosh', { gain: 0.5 }); cue(cut(9) + 0.65, 'ding');
-  { const st = W('points', 9, 0.3);
-    roomJohn('S18', st, 'John, deadpan, slowly sips his soda', V3(0.95, 1.7, -0.9), V3(0.95, 1.72, -1.4), V3(0.9, 1.65, -3.1),
-      (lt, d, t) => ({ mood: 'tired', armR: [lt > 0.4 ? 120 : 70, 40], holdR: sodaCan, v: 'can', blink: 0 }), null, LOOKS.room, 'jet700');
-    cue(st + 0.45, 'chug', { dur: 0.7, gain: 0.5 }); }
+  // ── 10–11 · "And poor John? No jet, no win, and now his lawsuit is homework. Law students still have to read it. Sorry, John." ──
+  // a little rain cloud follows John around (2D, over his head)
+  const rainCloud = (x, y, s, t, k) => { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s * k, s * k);
+    ctx.strokeStyle = 'rgba(120,170,230,0.9)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+    for (let i = 0; i < 7; i++) { const dx = -110 + i * 36, ph = ((t * 2.2 + i * 0.37) % 1); ctx.beginPath(); ctx.moveTo(dx, 40 + ph * 170); ctx.lineTo(dx - 6, 70 + ph * 170); ctx.stroke(); }
+    ctx.fillStyle = '#8A93A6'; ctx.strokeStyle = INK; ctx.lineWidth = 7;
+    ctx.beginPath(); [[-80, 0, 55], [-20, -30, 70], [50, -10, 60], [100, 15, 42]].forEach(([cx, cy, r]) => { ctx.moveTo(cx + r, cy); ctx.arc(cx, cy, r, 0, Math.PI * 2); }); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#8A93A6'; ctx.fillRect(-130, 0, 270, 40); ctx.restore(); };
+  const caseBook = PROPS.book('CONTRACTS', 0);
+  { const st = cut(10), jt = W('jet', 10) - st, wn = W('win', 10) - st;
+    roomJohn('S18', st, 'poor John sits under his own little rain cloud: NO JET, NO WIN', V3(0.95, 1.75, -0.7), V3(0.95, 1.74, -1.3), V3(0.9, 1.7, -3.1),
+      (lt, d, t) => ({ mood: 'sad', armR: [15, 10], armL: [15, 10], blink: blink(t), squash: -0.04, lean: Math.sin(t * 1.3) * 0.02 }),
+      (lt, d, t) => { rainCloud(540, 560, 1.3, t, eob(seg(lt, 0.05, 0.45))); bigText('NO JET', 300, 290, 92, '#E8604C', eob(seg(lt, jt - 0.05, jt + 0.2)), -0.08); bigText('NO WIN', 790, 290, 92, '#E8604C', eob(seg(lt, wn - 0.05, wn + 0.2)), 0.08); },
+      LOOKS.room, 'jet700');
+    cue(st, 'whoosh', { gain: 0.4 }); cue(st + 0.1, 'plop'); cue(st + jt, 'thud', { gain: 0.5 }); cue(st + wn, 'thud', { gain: 0.5 }); }
+  { const st = W('homework', 10, -0.15);
+    roomJohn('S19', st, 'John holds up the textbook with his own case in it: HOMEWORK', V3(0.7, 1.65, 1.4), V3(0.95, 1.7, 0.5), V3(1.15, 1.6, -3.1),
+      (lt, d, t) => ({ mood: 'tired', armR: [lerp(40, 125, eob(seg(lt, 0.05, 0.35))), 40], holdR: caseBook, v: 'casebook', blink: blink(t) }),
+      (lt, d, t) => { rainCloud(470, 560, 0.9, t, 1); bigText('LEONARD v. PEPSICO', 540, 250, 76, '#FFFFFF', eob(seg(lt, 0.2, 0.45)), -0.03); bigText('REQUIRED READING', 540, 360, 70, '#FFD43B', eob(seg(lt, 0.6, 0.85)), 0.03); });
+    cue(st, 'whoosh', { gain: 0.4 }); cue(st + 0.35, 'stampit', { gain: 0.6 }); }
+  { const st = W('sorry', 11, -0.1);
+    roomJohn('S20', st, 'close-up: one tear, a slow sip of soda: SORRY, JOHN', V3(0.93, 1.78, -1.0), V3(0.93, 1.78, -1.35), V3(0.9, 1.68, -3.1),
+      (lt, d, t) => ({ mood: 'sad', armR: [lt > 0.3 ? 120 : 70, 40], holdR: sodaCan, v: 'can', blink: 0, tear: 1 }),
+      (lt, d, t) => { rainCloud(540, 560, 1.1, t, 1); bigText('SORRY, JOHN', 540, 290, 110, '#FFFFFF', eob(seg(lt, 0.05, 0.3)), -0.03); }, LOOKS.room, 'jet700');
+    cue(st + 0.4, 'chug', { dur: 0.7, gain: 0.45 }); }
 
   return { shots: S, cues: CUES };
 }

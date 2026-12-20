@@ -10,7 +10,8 @@
   "Wikipedia, Leonard v. Pepsico, Inc.",
   "CBS News, \"Flashback 1996: Man sues Pepsi for not giving him a Harrier Jet\"",
   "Snopes, \"Pepsi Harrier Giveaway\"",
-  "Netflix Tudum, \"Pepsi, Is That an Offer?\""
+  "Netflix Tudum, \"Pepsi, Is That an Offer?\"",
+  "Open Casebook, Contract Law: Leonard v. Pepsico as the first-class reading"
  ],
  "lines": [
   {
@@ -48,7 +49,15 @@
   },
   {
    "text": "Pepsi's fix? The jet now costs seven hundred million points.",
-   "caps": "Pepsi's | fix? | The jet | now | costs | 700 million | points.",
+   "caps": "Pepsi's | fix? | The jet | now | costs | 700 million | points."
+  },
+  {
+   "text": "And poor John? No jet, no win, and now his lawsuit is homework.",
+   "caps": "And | poor | John? | No | jet, | no | win, | and now | his | lawsuit | is | homework."
+  },
+  {
+   "text": "Law students still have to read it. Sorry, John.",
+   "caps": "Law | students | still | have to | read it. | Sorry, | John.",
    "gap": 0.3
   }
  ]

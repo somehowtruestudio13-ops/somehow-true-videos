@@ -4,9 +4,14 @@ Tanish's brief: viral-friendly, funny, never boring.
 
 ## Script
 - Line 1 is the hook (under 3 s): the single most absurd fact, said plainly. ("This guy tried to buy a fighter jet, with soda points.")
-- 9–11 lines, about 85–100 words, voice speed 1.2 → 35–40 s total.
+- 10–13 lines, about 95–115 words, voice speed 1.2 → 38–46 s total.
 - At least three jokes: deadpan narrator asides ("So, naturally, John sued a soda company."), ironic understatement,
   and a final line that is the funniest twist / punchline.
+- ALWAYS end with a "how did it go for them?" beat, told with kind, funny sympathy: how sad (or how
+  absurdly lucky) the person ended up. Example ending of the Pepsi Short: "And poor John? No jet, no win, and
+  now his lawsuit is homework. Law students still have to read it. Sorry, John." Visual gag: his own little
+  rain cloud, a tear, a slow sip. The ending must still be TRUE (check it like every other fact); the joke is in
+  the delivery, never in made-up events. Never mock someone's real misfortune (deaths, illness, poverty).
 - Every fact checked against 2+ reliable sources; list them in script.json "sources" and in the video description.
 - No invented quotes from real people. The humour comes from the narration and the visuals.
 - Numbers are spoken as words in "text" and shown as numerals in "caps".
